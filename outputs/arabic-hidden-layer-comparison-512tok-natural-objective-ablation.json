@@ -1,0 +1,110 @@
+{
+  "eval_payload": {
+    "corpus": "outputs/corpora/arabic-natural-qwen-generator-2500.jsonl",
+    "corpus_file_max_docs": 2500,
+    "corpus_file_eval_ratio": 0.2,
+    "retrieval_mode": "exact",
+    "snippet_len": 10,
+    "snippets_per_token": 2,
+    "seed": 42,
+    "metric": "eval_hidden_mse_after"
+  },
+  "checkpoints": {
+    "mse_hidden_1ep_probe": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-probe",
+      "num_new_tokens": 512,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 15.259175433591736
+        }
+      },
+      "token_reduction_pct": 0.04443082163650859
+    },
+    "mse_hidden_1ep_saved": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-save",
+      "num_new_tokens": 512,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 15.259175433591736
+        }
+      },
+      "token_reduction_pct": 0.04443082163650859
+    },
+    "mse_ceauto_1ep_probe": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-mse-ceauto-probe",
+      "num_new_tokens": 512,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 18.869536981816054
+        }
+      },
+      "token_reduction_pct": 0.04443082163650859
+    },
+    "mse_kl_1ep_probe": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-mse-kl-probe",
+      "num_new_tokens": 512,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 14.767643755654717
+        }
+      },
+      "token_reduction_pct": 0.04443082163650859
+    },
+    "mse_kl_1ep_saved": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-mse-kl-save",
+      "num_new_tokens": 512,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 14.767643755654717
+        }
+      },
+      "token_reduction_pct": 0.04443082163650859
+    },
+    "mse_kl0p1_1ep_saved": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-mse-kl0p1-save",
+      "num_new_tokens": 512,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 15.177141877757094
+        }
+      },
+      "token_reduction_pct": 0.04443082163650859
+    },
+    "mse_kl0p1_outce0p1_1ep_saved": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-mse-kl0p1-outce0p1-save",
+      "num_new_tokens": 512,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 19.355297864898603
+        }
+      },
+      "token_reduction_pct": 0.04443082163650859
+    },
+    "mse_hidden_4ep_saved": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-4ep-lr1e4",
+      "num_new_tokens": 512,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 15.227809323936526
+        }
+      },
+      "token_reduction_pct": 0.04443082163650859
+    }
+  }
+}

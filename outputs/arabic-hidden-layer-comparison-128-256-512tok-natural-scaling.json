@@ -1,0 +1,92 @@
+{
+  "eval_payload": {
+    "corpus": "outputs/corpora/arabic-natural-qwen-generator-2500.jsonl",
+    "corpus_file_max_docs": 2500,
+    "corpus_file_eval_ratio": 0.2,
+    "retrieval_mode": "exact",
+    "snippet_len": 10,
+    "snippets_per_token": 2,
+    "train_snippets_per_token": 3,
+    "seed": 42,
+    "metric": "eval_hidden_mse_after",
+    "note": "Natural-corpus scaling artifact. Absolute hidden MSE is not directly comparable across token counts because each token count selects a different token set; use within-checkpoint before/after deltas and relative improvement for alignment claims."
+  },
+  "checkpoints": {
+    "natural_128_4ep_hidden_only": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-128tok-all-mean-state-4ep-lr1e4",
+      "num_new_tokens": 128,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "epochs": 4,
+      "learning_rate": 0.0001,
+      "hidden_mse_before": 0.9503154639678542,
+      "hidden_mse_delta": 0.6089368472312344,
+      "hidden_mse_relative_improvement": 0.6407733750735142,
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 0.34137861673661973
+        }
+      },
+      "source_eval_tokens": 331144,
+      "extended_eval_tokens": 326289,
+      "token_reduction_pct": 0.0146612953881091
+    },
+    "natural_256_1ep_hidden_only": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-256tok-all-mean-state-1ep-lr1e4",
+      "num_new_tokens": 256,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "epochs": 1,
+      "learning_rate": 0.0001,
+      "hidden_mse_before": 8.503378225053893,
+      "hidden_mse_delta": 0.013610353111289442,
+      "hidden_mse_relative_improvement": 0.00160058188064464,
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 8.489767871942604
+        }
+      },
+      "source_eval_tokens": 331144,
+      "extended_eval_tokens": 322494,
+      "token_reduction_pct": 0.02612156644843331
+    },
+    "natural_256_4ep_hidden_only": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-256tok-all-mean-state-4ep-lr1e4",
+      "num_new_tokens": 256,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "epochs": 4,
+      "learning_rate": 0.0001,
+      "hidden_mse_before": 8.503378225053893,
+      "hidden_mse_delta": -0.25102034059818834,
+      "hidden_mse_relative_improvement": -0.029520072370601558,
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 8.754398565652082
+        }
+      },
+      "source_eval_tokens": 331144,
+      "extended_eval_tokens": 322494,
+      "token_reduction_pct": 0.02612156644843331
+    },
+    "natural_512_4ep_hidden_only": {
+      "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-4ep-lr1e4",
+      "num_new_tokens": 512,
+      "training_hidden_layers": "all",
+      "training_hidden_aggregation": "mean_state",
+      "epochs": 4,
+      "learning_rate": 0.0001,
+      "hidden_mse_before": 16.7813094336816,
+      "hidden_mse_delta": 1.5535001097450731,
+      "hidden_mse_relative_improvement": 0.09257323547273721,
+      "hidden_mse": {
+        "all_mean_state": {
+          "value": 15.227809323936526
+        }
+      },
+      "source_eval_tokens": 331144,
+      "extended_eval_tokens": 316431,
+      "token_reduction_pct": 0.04443082163650859
+    }
+  }
+}

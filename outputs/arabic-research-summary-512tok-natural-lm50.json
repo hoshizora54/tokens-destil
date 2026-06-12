@@ -1,0 +1,74 @@
+{
+  "device": "cpu",
+  "attn_impl": "sdpa",
+  "source_links": [
+    {
+      "label": "Token Distillation, ICLR 2026 OpenReview",
+      "url": "https://openreview.net/forum?id=n20ml5nGEo"
+    },
+    {
+      "label": "AlGhafa Evaluation Benchmark for Arabic Language Models",
+      "url": "https://aclanthology.org/2023.arabicnlp-1.21/"
+    },
+    {
+      "label": "HELM Arabic leaderboard",
+      "url": "https://crfm.stanford.edu/helm/arabic/latest/"
+    },
+    {
+      "label": "lm-evaluation-harness releases with Open Arabic LLM Leaderboard tasks",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness/releases"
+    }
+  ],
+  "missing_comparisons": [
+    "outputs/arabic-hidden-layer-comparison-512tok-natural-placeholder.json"
+  ],
+  "hidden_comparisons": [],
+  "lm_eval": {
+    "source_model_path": "/Users/admin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+    "corpus_mode": "external_file",
+    "corpus_file": "outputs/corpora/arabic-natural-qwen-generator-2500.jsonl",
+    "corpus_file_max_docs": 2500,
+    "corpus_file_eval_ratio": 0.2,
+    "seed": 42,
+    "num_eval_texts": 50,
+    "max_length": 512,
+    "models": {
+      "base_source_tokenizer": {
+        "path": "/Users/admin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+        "kind": "base",
+        "metrics": {
+          "docs_used": 50,
+          "input_tokens": 22675,
+          "pred_tokens": 22625,
+          "chars": 92080,
+          "utf8_bytes": 164505,
+          "total_nll": 77846.7820649147,
+          "nll_per_pred_token": 3.440741748725512,
+          "perplexity_per_pred_token": 31.21009963629957,
+          "nll_per_char": 0.84542552199082,
+          "nll_per_utf8_byte": 0.4732183341838528,
+          "input_tokens_per_char": 0.24625325803649,
+          "input_tokens_per_utf8_byte": 0.13783775569131637
+        }
+      },
+      "natural_512_4ep": {
+        "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-4ep-lr1e4",
+        "kind": "extended",
+        "metrics": {
+          "docs_used": 50,
+          "input_tokens": 22441,
+          "pred_tokens": 22391,
+          "chars": 92080,
+          "utf8_bytes": 164505,
+          "total_nll": 85026.04405713081,
+          "nll_per_pred_token": 3.797331251714118,
+          "perplexity_per_pred_token": 44.582047328070225,
+          "nll_per_char": 0.9233931804640618,
+          "nll_per_utf8_byte": 0.5168599377352106,
+          "input_tokens_per_char": 0.24371198957428322,
+          "input_tokens_per_utf8_byte": 0.13641530652563752
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "device": "cpu",
+  "attn_impl": "sdpa",
+  "source_links": [
+    {
+      "label": "Token Distillation, ICLR 2026 OpenReview",
+      "url": "https://openreview.net/forum?id=n20ml5nGEo"
+    },
+    {
+      "label": "AlGhafa Evaluation Benchmark for Arabic Language Models",
+      "url": "https://aclanthology.org/2023.arabicnlp-1.21/"
+    },
+    {
+      "label": "HELM Arabic leaderboard",
+      "url": "https://crfm.stanford.edu/helm/arabic/latest/"
+    },
+    {
+      "label": "lm-evaluation-harness releases with Open Arabic LLM Leaderboard tasks",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness/releases"
+    }
+  ],
+  "missing_comparisons": [],
+  "hidden_comparisons": [
+    {
+      "path": "outputs/arabic-hidden-layer-comparison-512tok-natural-objective-ablation.json",
+      "eval_payload": {
+        "corpus": "outputs/corpora/arabic-natural-qwen-generator-2500.jsonl",
+        "corpus_file_max_docs": 2500,
+        "corpus_file_eval_ratio": 0.2,
+        "retrieval_mode": "exact",
+        "snippet_len": 10,
+        "snippets_per_token": 2,
+        "seed": 42,
+        "metric": "eval_hidden_mse_after"
+      },
+      "rows": [
+        {
+          "label": "mse_kl_1ep_probe",
+          "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-mse-kl-probe",
+          "has_weights": false,
+          "training_hidden_layers": "all",
+          "training_hidden_aggregation": "mean_state",
+          "retrieval_mode": "exact",
+          "epochs": 1,
+          "learning_rate": 0.0001,
+          "seed": 42,
+          "num_new_tokens": 512,
+          "hidden_mse": {
+            "last_layer": null,
+            "all_mean_state": 14.767643755654717,
+            "all_mean_loss": null
+          },
+          "token_reduction_pct": 0.04443082163650859,
+          "all_mean_state_improvement_vs_baseline": null
+        },
+        {
+          "label": "mse_kl_1ep_saved",
+          "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-mse-kl-save",
+          "has_weights": true,
+          "training_hidden_layers": "all",
+          "training_hidden_aggregation": "mean_state",
+          "retrieval_mode": "exact",
+          "epochs": 1,
+          "learning_rate": 0.0001,
+          "seed": 42,
+          "num_new_tokens": 512,
+          "hidden_mse": {
+            "last_layer": null,
+            "all_mean_state": 14.767643755654717,
+            "all_mean_loss": null
+          },
+          "token_reduction_pct": 0.04443082163650859,
+          "all_mean_state_improvement_vs_baseline": null
+        },
+        {
+          "label": "mse_hidden_4ep_saved",
+          "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-4ep-lr1e4",
+          "has_weights": true,
+          "training_hidden_layers": "all",
+          "training_hidden_aggregation": "mean_state",
+          "retrieval_mode": "exact",
+          "epochs": 4,
+          "learning_rate": 0.0001,
+          "seed": 42,
+          "num_new_tokens": 512,
+          "hidden_mse": {
+            "last_layer": null,
+            "all_mean_state": 15.227809323936526,
+            "all_mean_loss": null
+          },
+          "token_reduction_pct": 0.04443082163650859,
+          "all_mean_state_improvement_vs_baseline": null
+        },
+        {
+          "label": "mse_hidden_1ep_probe",
+          "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-probe",
+          "has_weights": false,
+          "training_hidden_layers": "all",
+          "training_hidden_aggregation": "mean_state",
+          "retrieval_mode": "exact",
+          "epochs": 1,
+          "learning_rate": 0.0001,
+          "seed": 42,
+          "num_new_tokens": 512,
+          "hidden_mse": {
+            "last_layer": null,
+            "all_mean_state": 15.259175433591736,
+            "all_mean_loss": null
+          },
+          "token_reduction_pct": 0.04443082163650859,
+          "all_mean_state_improvement_vs_baseline": null
+        },
+        {
+          "label": "mse_ceauto_1ep_probe",
+          "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-mse-ceauto-probe",
+          "has_weights": false,
+          "training_hidden_layers": "all",
+          "training_hidden_aggregation": "mean_state",
+          "retrieval_mode": "exact",
+          "epochs": 1,
+          "learning_rate": 0.0001,
+          "seed": 42,
+          "num_new_tokens": 512,
+          "hidden_mse": {
+            "last_layer": null,
+            "all_mean_state": 18.869536981816054,
+            "all_mean_loss": null
+          },
+          "token_reduction_pct": 0.04443082163650859,
+          "all_mean_state_improvement_vs_baseline": null
+        }
+      ]
+    }
+  ],
+  "lm_eval": {
+    "source_model_path": "/Users/admin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+    "corpus_mode": "external_file",
+    "corpus_file": "outputs/corpora/arabic-natural-qwen-generator-2500.jsonl",
+    "corpus_file_max_docs": 2500,
+    "corpus_file_eval_ratio": 0.2,
+    "seed": 42,
+    "num_eval_texts": 50,
+    "max_length": 512,
+    "models": {
+      "base_source_tokenizer": {
+        "path": "/Users/admin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+        "kind": "base",
+        "metrics": {
+          "docs_used": 50,
+          "input_tokens": 22675,
+          "pred_tokens": 22625,
+          "chars": 92080,
+          "utf8_bytes": 164505,
+          "total_nll": 77846.7820649147,
+          "nll_per_pred_token": 3.440741748725512,
+          "perplexity_per_pred_token": 31.21009963629957,
+          "nll_per_char": 0.84542552199082,
+          "nll_per_utf8_byte": 0.4732183341838528,
+          "input_tokens_per_char": 0.24625325803649,
+          "input_tokens_per_utf8_byte": 0.13783775569131637
+        }
+      },
+      "natural_512_1ep_mse_kl": {
+        "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-1ep-mse-kl-save",
+        "kind": "extended",
+        "metrics": {
+          "docs_used": 50,
+          "input_tokens": 22441,
+          "pred_tokens": 22391,
+          "chars": 92080,
+          "utf8_bytes": 164505,
+          "total_nll": 86150.10526871681,
+          "nll_per_pred_token": 3.847532726037998,
+          "perplexity_per_pred_token": 46.87726138645663,
+          "nll_per_char": 0.9356006219452304,
+          "nll_per_utf8_byte": 0.5236929289001356,
+          "input_tokens_per_char": 0.24371198957428322,
+          "input_tokens_per_utf8_byte": 0.13641530652563752
+        }
+      },
+      "natural_512_4ep_hidden_only": {
+        "path": "outputs/qwen3-0.6b-arabic-tokdist-natural-512tok-all-mean-state-4ep-lr1e4",
+        "kind": "extended",
+        "metrics": {
+          "docs_used": 50,
+          "input_tokens": 22441,
+          "pred_tokens": 22391,
+          "chars": 92080,
+          "utf8_bytes": 164505,
+          "total_nll": 85026.04405713081,
+          "nll_per_pred_token": 3.797331251714118,
+          "perplexity_per_pred_token": 44.582047328070225,
+          "nll_per_char": 0.9233931804640618,
+          "nll_per_utf8_byte": 0.5168599377352106,
+          "input_tokens_per_char": 0.24371198957428322,
+          "input_tokens_per_utf8_byte": 0.13641530652563752
+        }
+      }
+    }
+  }
+}

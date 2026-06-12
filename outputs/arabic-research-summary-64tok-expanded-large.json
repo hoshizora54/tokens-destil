@@ -1,0 +1,142 @@
+{
+  "device": "cpu",
+  "attn_impl": "sdpa",
+  "source_links": [
+    {
+      "label": "Token Distillation, ICLR 2026 OpenReview",
+      "url": "https://openreview.net/forum?id=n20ml5nGEo"
+    },
+    {
+      "label": "AlGhafa Evaluation Benchmark for Arabic Language Models",
+      "url": "https://aclanthology.org/2023.arabicnlp-1.21/"
+    },
+    {
+      "label": "HELM Arabic leaderboard",
+      "url": "https://crfm.stanford.edu/helm/arabic/latest/"
+    },
+    {
+      "label": "lm-evaluation-harness releases with Open Arabic LLM Leaderboard tasks",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness/releases"
+    }
+  ],
+  "missing_comparisons": [],
+  "hidden_comparisons": [
+    {
+      "path": "outputs/arabic-hidden-layer-comparison-64tok-expanded-large-best.json",
+      "eval_payload": {
+        "retrieval_mode": "exact",
+        "snippet_len": 10,
+        "snippets_per_token": 2,
+        "seed": 42,
+        "semantic_candidates": 24,
+        "semantic_alpha": 0.65,
+        "semantic_min_tokens": 4,
+        "mixed_exact_ratio": 0.5,
+        "mixed_exact_snippet_len": null,
+        "mixed_duplicate_strategy": "keep"
+      },
+      "rows": [
+        {
+          "label": "exact_all_mean_state_64tok_4ep_lr1e4",
+          "path": "outputs/qwen3-0.6b-arabic-tokdist-expanded-large-64tok-all-mean-state-4ep-lr1e4",
+          "has_weights": true,
+          "training_hidden_layers": "all",
+          "training_hidden_aggregation": "mean_state",
+          "retrieval_mode": "exact",
+          "epochs": 4,
+          "learning_rate": 0.0001,
+          "seed": 42,
+          "num_new_tokens": 64,
+          "hidden_mse": {
+            "last_layer": 0.9922760522458702,
+            "all_mean_state": 0.61591173481429,
+            "all_mean_loss": 2.0937973910477012
+          },
+          "token_reduction_pct": 0.05305039787798409,
+          "all_mean_state_improvement_vs_baseline": 0.32324569509945433
+        },
+        {
+          "label": "baseline_last_layer_64tok",
+          "path": "outputs/qwen3-0.6b-arabic-tokdist-expanded-large-64tok",
+          "has_weights": true,
+          "training_hidden_layers": "target",
+          "training_hidden_aggregation": "mean_state",
+          "retrieval_mode": "exact",
+          "epochs": 2,
+          "learning_rate": 0.0001,
+          "seed": 42,
+          "num_new_tokens": 64,
+          "hidden_mse": {
+            "last_layer": 1.4219316809321754,
+            "all_mean_state": 0.9100965156103484,
+            "all_mean_loss": 3.101700774161145
+          },
+          "token_reduction_pct": 0.05305039787798409,
+          "all_mean_state_improvement_vs_baseline": 0.0
+        }
+      ]
+    }
+  ],
+  "lm_eval": {
+    "source_model_path": "/Users/admin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+    "corpus_mode": "expanded_large",
+    "num_eval_texts": 260,
+    "max_length": null,
+    "models": {
+      "base_source_tokenizer": {
+        "path": "/Users/admin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+        "kind": "base",
+        "metrics": {
+          "docs_used": 260,
+          "input_tokens": 5278,
+          "pred_tokens": 5018,
+          "chars": 15354,
+          "utf8_bytes": 28121,
+          "total_nll": 18301.51180434227,
+          "nll_per_pred_token": 3.6471725397254424,
+          "perplexity_per_pred_token": 38.36603410782256,
+          "nll_per_char": 1.1919702881556773,
+          "nll_per_utf8_byte": 0.6508129797781825,
+          "input_tokens_per_char": 0.343754070600495,
+          "input_tokens_per_utf8_byte": 0.18768891575690766
+        }
+      },
+      "baseline_last_layer_64tok": {
+        "path": "outputs/qwen3-0.6b-arabic-tokdist-expanded-large-64tok",
+        "kind": "extended",
+        "metrics": {
+          "docs_used": 260,
+          "input_tokens": 4998,
+          "pred_tokens": 4738,
+          "chars": 15354,
+          "utf8_bytes": 28121,
+          "total_nll": 18290.29597568512,
+          "nll_per_pred_token": 3.8603410670504683,
+          "perplexity_per_pred_token": 47.48154299730286,
+          "nll_per_char": 1.191239805632742,
+          "nll_per_utf8_byte": 0.6504141380351026,
+          "input_tokens_per_char": 0.3255177803829621,
+          "input_tokens_per_utf8_byte": 0.17773194409871626
+        }
+      },
+      "exact_all_mean_state_64tok_4ep_lr1e4": {
+        "path": "outputs/qwen3-0.6b-arabic-tokdist-expanded-large-64tok-all-mean-state-4ep-lr1e4",
+        "kind": "extended",
+        "metrics": {
+          "docs_used": 260,
+          "input_tokens": 4998,
+          "pred_tokens": 4738,
+          "chars": 15354,
+          "utf8_bytes": 28121,
+          "total_nll": 18205.310189008713,
+          "nll_per_pred_token": 3.8424040078110413,
+          "perplexity_per_pred_token": 46.637456592809045,
+          "nll_per_char": 1.185704714667755,
+          "nll_per_utf8_byte": 0.6473919913590809,
+          "input_tokens_per_char": 0.3255177803829621,
+          "input_tokens_per_utf8_byte": 0.17773194409871626
+        }
+      }
+    }
+  }
+}
